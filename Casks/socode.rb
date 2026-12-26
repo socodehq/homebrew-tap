@@ -2,8 +2,7 @@ cask "socode" do
   version "0.1.25"
   sha256 "183fec008613cc0af3dae0bf68dbbed00951a35ceb5f64461d8ad548873ded94"
 
-  url "https://github.com/socodehq/socode/releases/download/v#{version}/SOCode-#{version}-arm64.dmg",
-      verified: "github.com/socodehq/socode/"
+  url "https://github.com/socodehq/socode/releases/download/v#{version}/SOCode-#{version}-arm64.dmg"
   name "SOCode"
   desc "IDE for coding agents"
   homepage "https://socode.dev/"
