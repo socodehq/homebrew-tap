@@ -1,0 +1,34 @@
+# Keeps the cask on the newest SOCode release. Runs every hour, or by hand:
+# Actions > Update the cask > Run workflow.
+name: Update the cask
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cask
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the cask at the newest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(scripts/update-cask.sh)"
+          if git diff --quiet -- Casks/socode.rb; then
+            echo "The cask is already at $version."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "socode $version" -- Casks/socode.rb
+          git push
