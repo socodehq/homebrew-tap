@@ -1,6 +1,6 @@
 cask "socode" do
-  version "0.1.25"
-  sha256 "183fec008613cc0af3dae0bf68dbbed00951a35ceb5f64461d8ad548873ded94"
+  version "0.1.26"
+  sha256 "e2712aa95f391ac27a7432785264e8f3c056ecf7cbb8d44e8e322cdf694c8d32"
 
   url "https://github.com/socodehq/socode/releases/download/v#{version}/SOCode-#{version}-arm64.dmg"
   name "SOCode"
